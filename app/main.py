@@ -48,6 +48,14 @@ def home():
     }
 
 
+@app.api_route("/health", methods=["GET", "HEAD"])
+def health():
+    return {
+        "status": "healthy",
+        "service": "Loan Prediction API"
+    }
+
+
 @app.post("/predict", status_code=status.HTTP_200_OK)
 def predict(data: LoanInput):
 
